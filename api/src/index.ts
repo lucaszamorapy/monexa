@@ -30,8 +30,8 @@ await app.register(fastifySwagger, {
     },
     servers: [
       {
-        url: 'http://localhost:8082',
-        description: 'Servidor local',
+        url: process.env.API_URL || 'http://localhost:3333',
+        description: 'Servidor Monexa',
       }
     ],
   },
@@ -92,9 +92,14 @@ for (const dir of REQUIRED_DIRS) {
   console.log(`Pasta criada: ${dir}`);
 }
 
+const PORT = Number(process.env.PORT) || 3333;
+
 try {
-  await app.listen({ port: Number(process.env.PORT) })
+  await app.listen({
+    port: PORT,
+    host: "0.0.0.0",
+  });
 } catch (err) {
-  app.log.error(err)
-  process.exit(1)
+  app.log.error(err);
+  process.exit(1);
 }
